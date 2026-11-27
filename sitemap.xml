@@ -1,15 +1,40 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+
     <url>
-        <loc>https://example.com/</loc>
-        <lastmod>2026-10-30</lastmod>
+        <loc>http://localhost:3000/</loc>
     </url>
+
     <url>
-        <loc>https://example.com/components</loc>
-        <lastmod>2026-10-30</lastmod>
+        <loc>http://localhost:3000/components</loc>
     </url>
+
     <url>
-        <loc>https://example.com/orders</loc>
-        <lastmod>2026-10-30</lastmod>
+        <loc>http://localhost:3000/orders</loc>
     </url>
+
+    <url>
+        <loc>http://localhost:3000/dashboard</loc>
+    </url>
+
+    <url>
+        <loc>http://localhost:3000/production</loc>
+    </url>
+
+    <url>
+        <loc>http://localhost:3000/warehouse</loc>
+    </url>
+
+    <url>
+        <loc>http://localhost:3000/agents</loc>
+    </url>
+
+    <url>
+        <loc>http://localhost:3000/login</loc>
+    </url>
+
+    <url>
+        <loc>http://localhost:3000/profile</loc>
+    </url>
+
 </urlset>
