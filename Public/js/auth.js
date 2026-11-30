@@ -38,7 +38,7 @@ function addUserControls(userInfo) {
   wrap.className = 'flex items-center gap-3 text-sm';
   const fullName = userInfo.profile.full_name || userInfo.email;
   wrap.innerHTML = `<a href="/profile" class="text-right hover:text-blue-600"><span class="block font-semibold">${safeText(fullName)}</span><span class="block text-xs text-slate-500">${safeText(userInfo.role)}</span></a><button id="logout-button" class="px-3 py-2 rounded-lg bg-slate-100 dark:bg-slate-700 hover:bg-slate-200 dark:hover:bg-slate-600">Выйти</button>`;
-  const headerActions = header.querySelector(':scope > div');
+  const headerActions = header.querySelector('#header-actions') || header.querySelector(':scope > div');
   if (headerActions) headerActions.append(wrap); else header.append(wrap);
   document.getElementById('logout-button').addEventListener('click', async () => {
     await authClient.auth.signOut();

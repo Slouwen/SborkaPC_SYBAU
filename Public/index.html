@@ -3,87 +3,615 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Главная — Сборка и реализация компьютеров</title>
-    <meta name="description" content="Информационная система для учёта комплектующих, заказов и процессов сборки компьютеров.">
-    <script src="/theme.js"></script><link rel="stylesheet" href="/style.css">
-</head>
-<body class="m-0 font-sans bg-slate-100 dark:bg-slate-900 text-slate-800 dark:text-slate-100 flex min-h-screen">
 
-    <aside class="w-64 bg-slate-900 text-white flex flex-col hidden md:flex shrink-0">
-        <div class="p-6 text-sm font-bold border-b border-slate-700 leading-tight">
-            Сборка и реализация компьютеров
+    <title>Главная — Сборка и реализация компьютеров</title>
+    <meta name="description" content="Информационная система для управления комплектующими, заявками, производством и складскими запасами при сборке компьютеров.">
+
+    <script src="/theme.js"></script>
+    <link rel="stylesheet" href="/style.css">
+</head>
+
+<body class="m-0 min-h-screen flex flex-col md:flex-row bg-slate-100 dark:bg-slate-900 text-slate-800 dark:text-slate-100 font-sans">
+
+    <!-- Боковая панель -->
+    <aside class="w-full md:w-64 md:min-h-screen bg-slate-900 text-white flex flex-col shrink-0">
+
+        <!-- Логотип -->
+        <div class="p-6 border-b border-slate-700">
+            <a href="/" class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-xl bg-blue-600 flex items-center justify-center shrink-0">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                         stroke-width="1.8" class="w-6 h-6" aria-hidden="true">
+                        <rect x="3" y="4" width="18" height="13" rx="2"/>
+                        <path d="M8 21h8M12 17v4M7 8h10M7 12h6"/>
+                    </svg>
+                </div>
+
+                <div>
+                    <p class="text-lg font-bold tracking-wide">PC Assembly</p>
+                    <p class="text-xs text-slate-400 mt-0.5">Сборка и реализация ПК</p>
+                </div>
+            </a>
         </div>
-        <nav class="flex-1 p-4 space-y-2 text-sm">
-            <a href="/" class="block px-4 py-2 bg-slate-800 rounded-lg text-blue-300 font-semibold">Главная</a>
-            <a href="/dashboard" class="block px-4 py-2 hover:bg-slate-800 rounded-lg text-slate-300 transition-colors">Рабочий кабинет</a>
-            <a href="/components" class="block px-4 py-2 hover:bg-slate-800 rounded-lg text-slate-300 transition-colors">Комплектующие</a>
-            <a href="/orders" class="block px-4 py-2 hover:bg-slate-800 rounded-lg text-slate-300 transition-colors">Заявки</a>
-            <a href="/production" class="block px-4 py-2 hover:bg-slate-800 rounded-lg text-slate-300 transition-colors">Производство</a>
-            <a href="/warehouse" class="block px-4 py-2 hover:bg-slate-800 rounded-lg text-slate-300 transition-colors">Склад</a>
-            <a href="/agents" class="block px-4 py-2 hover:bg-slate-800 rounded-lg text-slate-300 transition-colors">Агенты</a>
-                    <a href="/profile" class="block px-4 py-2 hover:bg-slate-800 rounded-lg text-slate-300 transition-colors">Личный профиль</a>
+
+        <!-- Навигация -->
+        <nav aria-label="Основная навигация"
+             class="flex-1 p-4 flex flex-row md:flex-col gap-2 overflow-x-auto md:overflow-visible text-sm">
+
+            <a href="/"
+               aria-current="page"
+               class="shrink-0 flex items-center gap-3 px-4 py-3 rounded-lg bg-slate-800 text-blue-300 font-semibold">
+
+                <svg class="w-5 h-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                    <path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-6v-7h-4v7H4a1 1 0 0 1-1-1z"/>
+                </svg>
+
+                <span>Главная</span>
+            </a>
+
+            <a href="/dashboard"
+               class="shrink-0 flex items-center gap-3 px-4 py-3 rounded-lg text-slate-300 hover:bg-slate-800 transition-colors">
+
+                <svg class="w-5 h-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                    <rect x="3" y="3" width="8" height="8" rx="1"/>
+                    <rect x="13" y="3" width="8" height="5" rx="1"/>
+                    <rect x="13" y="10" width="8" height="11" rx="1"/>
+                    <rect x="3" y="13" width="8" height="8" rx="1"/>
+                </svg>
+
+                <span>Рабочий кабинет</span>
+            </a>
+
+            <a href="/components"
+               class="shrink-0 flex items-center gap-3 px-4 py-3 rounded-lg text-slate-300 hover:bg-slate-800 transition-colors">
+
+                <svg class="w-5 h-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                    <rect x="4" y="4" width="16" height="16" rx="2"/>
+                    <path d="M9 4v4m6-4v4M9 16v4m6-4v4M4 9H8m8 0h4M4 15h4m8 0h4"/>
+                </svg>
+
+                <span>Комплектующие</span>
+            </a>
+
+            <a href="/orders"
+               class="shrink-0 flex items-center gap-3 px-4 py-3 rounded-lg text-slate-300 hover:bg-slate-800 transition-colors">
+
+                <svg class="w-5 h-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                    <path d="M7 3h10l4 4v14H3V3z"/>
+                    <path d="M7 3v5h10V3M7 13h10M7 17h6"/>
+                </svg>
+
+                <span>Заявки</span>
+            </a>
+
+            <a href="/production"
+               class="shrink-0 flex items-center gap-3 px-4 py-3 rounded-lg text-slate-300 hover:bg-slate-800 transition-colors">
+
+                <svg class="w-5 h-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                    <path d="M12 3v3m0 12v3M3 12h3m12 0h3"/>
+                    <circle cx="12" cy="12" r="7"/>
+                    <circle cx="12" cy="12" r="2"/>
+                </svg>
+
+                <span>Производство</span>
+            </a>
+
+            <a href="/warehouse"
+               class="shrink-0 flex items-center gap-3 px-4 py-3 rounded-lg text-slate-300 hover:bg-slate-800 transition-colors">
+
+                <svg class="w-5 h-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                    <path d="m3 7 9-4 9 4-9 4z"/>
+                    <path d="M3 7v10l9 4 9-4V7M12 11v10"/>
+                </svg>
+
+                <span>Склад</span>
+            </a>
+
+            <a href="/agents"
+               class="shrink-0 flex items-center gap-3 px-4 py-3 rounded-lg text-slate-300 hover:bg-slate-800 transition-colors">
+
+                <svg class="w-5 h-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                    <circle cx="9" cy="8" r="4"/>
+                    <path d="M2 21v-2a7 7 0 0 1 14 0v2M17 4a4 4 0 0 1 0 8m2 3a5 5 0 0 1 3 4v2"/>
+                </svg>
+
+                <span>Агенты</span>
+            </a>
+
         </nav>
+
+        <!-- Личный профиль -->
+        <div class="p-4 border-t border-slate-700">
+            <a href="/profile"
+               class="flex items-center gap-3 px-4 py-3 rounded-lg text-slate-300 hover:bg-slate-800 transition-colors">
+
+                <svg class="w-5 h-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                    <circle cx="12" cy="8" r="4"/>
+                    <path d="M4 21a8 8 0 0 1 16 0"/>
+                </svg>
+
+                <span>Личный профиль</span>
+            </a>
+        </div>
+
     </aside>
 
+
+    <!-- Основная область -->
     <main class="flex-1 flex flex-col min-w-0">
-        <header class="bg-white dark:bg-slate-800 shadow-sm px-8 py-4 flex justify-between items-center">
-            <h1 class="text-xl font-semibold text-slate-800 dark:text-slate-100">Панель управления</h1>
+
+        <!-- Верхняя панель -->
+        <header class="bg-white dark:bg-slate-800 shadow-sm px-5 md:px-8 py-4 flex justify-between items-center gap-4">
+
+            <h1 class="text-xl font-semibold text-slate-800 dark:text-slate-100">
+                Главная
+            </h1>
+
             <div class="flex items-center gap-4">
-                <button onclick="toggleTheme()" class="p-2 rounded-lg bg-slate-200 dark:bg-slate-700 hover:bg-slate-300 dark:hover:bg-slate-600 transition-colors">
-                    <span class="dark:hidden">🌙</span>
-                    <span class="hidden dark:inline">☀️</span>
+                <button
+                    type="button"
+                    onclick="toggleTheme()"
+                    aria-label="Переключить тему оформления"
+                    title="Переключить тему"
+                    class="p-2 rounded-lg bg-slate-200 dark:bg-slate-700 hover:bg-slate-300 dark:hover:bg-slate-600 transition-colors">
+
+                    <svg class="w-5 h-5 dark:hidden" viewBox="0 0 24 24"
+                         fill="none" stroke="currentColor" stroke-width="1.8"
+                         aria-hidden="true">
+                        <circle cx="12" cy="12" r="4"/>
+                        <path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/>
+                    </svg>
+
+                    <svg class="w-5 h-5 hidden dark:block" viewBox="0 0 24 24"
+                         fill="none" stroke="currentColor" stroke-width="1.8"
+                         aria-hidden="true">
+                        <path d="M20.5 15.5A8.5 8.5 0 0 1 8.5 3.5 8.5 8.5 0 1 0 20.5 15.5Z"/>
+                    </svg>
                 </button>
-                <div class="text-sm text-slate-500 dark:text-slate-400">И.А. Моторико</div>
             </div>
         </header>
 
-        <div class="p-8 space-y-8 flex-1 bg-slate-100 dark:bg-slate-900 overflow-y-auto">
-            
-            <!-- Приветствие -->
-            <div class="bg-white dark:bg-slate-800 p-6 rounded-xl shadow-sm border border-slate-100 dark:border-slate-700">
-                <h2 class="text-2xl font-bold text-slate-800 dark:text-slate-100 mb-2">Добро пожаловать!</h2>
-                <p class="text-slate-600 dark:text-slate-300">
-                    Информационная система для учёта комплектующих, заказов и процессов сборки компьютеров.
-                </p>
-            </div>
 
-            <!-- Мини-статистика -->
-            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-                <div class="bg-white dark:bg-slate-800 p-6 rounded-xl shadow-sm border border-slate-100 dark:border-slate-700">
-                    <p class="text-sm text-slate-500 dark:text-slate-400 mb-1">Новые заявки</p>
-                    <p id="stat-new-orders" class="text-3xl font-bold text-slate-800 dark:text-slate-100">12</p>
-                </div>
-                <div class="bg-white dark:bg-slate-800 p-6 rounded-xl shadow-sm border border-slate-100 dark:border-slate-700">
-                    <p class="text-sm text-slate-500 dark:text-slate-400 mb-1">В производстве</p>
-                    <p id="stat-production-orders" class="text-3xl font-bold text-slate-800 dark:text-slate-100">8</p>
-                </div>
-                <div class="bg-white dark:bg-slate-800 p-6 rounded-xl shadow-sm border border-slate-100 dark:border-slate-700">
-                    <p class="text-sm text-slate-500 dark:text-slate-400 mb-1">Позиций на складе</p>
-                    <p id="stat-stock-units" class="text-3xl font-bold text-slate-800 dark:text-slate-100">248</p>
-                </div>
-                <div class="bg-white dark:bg-slate-800 p-6 rounded-xl shadow-sm border border-slate-100 dark:border-slate-700">
-                    <p class="text-sm text-slate-500 dark:text-slate-400 mb-1">Агентов</p>
-                    <p id="stat-agents" class="text-3xl font-bold text-slate-800 dark:text-slate-100">24</p>
-                </div>
-            </div>
+        <!-- Содержимое -->
+        <div class="p-5 md:p-8 space-y-8 flex-1 bg-slate-100 dark:bg-slate-900">
 
-            <!-- Быстрые ссылки -->
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
-                <a href="/components" class="block bg-white dark:bg-slate-800 p-6 rounded-xl shadow-sm border border-slate-100 dark:border-slate-700 hover:shadow-md hover:-translate-y-1 transition-all">
-                    <div class="text-3xl mb-3">🖥️</div>
-                    <h3 class="text-lg font-bold text-slate-800 dark:text-slate-100 mb-1">Комплектующие</h3>
-                    <p class="text-sm text-slate-500 dark:text-slate-400">Каталог компьютерных компонентов и их стоимости.</p>
-                </a>
-                <a href="/orders" class="block bg-white dark:bg-slate-800 p-6 rounded-xl shadow-sm border border-slate-100 dark:border-slate-700 hover:shadow-md hover:-translate-y-1 transition-all">
-                    <div class="text-3xl mb-3">📋</div>
-                    <h3 class="text-lg font-bold text-slate-800 dark:text-slate-100 mb-1">Заявки</h3>
-                    <p class="text-sm text-slate-500 dark:text-slate-400">Список заказов партнёров-агентов и их статусов.</p>
-                </a>
-            </div>
+            <!-- Приветственный блок -->
+            <section class="relative overflow-hidden rounded-xl bg-gradient-to-r from-blue-700 to-indigo-800 p-6 md:p-9 text-white shadow-sm">
+
+                <div class="relative z-10 max-w-2xl">
+                    <p class="text-xs font-bold tracking-widest text-blue-200 mb-3">
+                        PC ASSEMBLY
+                    </p>
+
+                    <h2 class="text-2xl md:text-3xl font-bold leading-tight mb-4">
+                        Управление сборкой и реализацией компьютеров
+                    </h2>
+
+                    <p class="text-sm md:text-base text-blue-100 leading-relaxed max-w-xl">
+                        Единая система для управления комплектующими, заявками,
+                        производственными процессами, складом и агентами.
+                    </p>
+
+                    <div class="flex flex-wrap gap-3 mt-6">
+                        <a href="/dashboard"
+                           class="inline-flex items-center gap-2 px-5 py-3 bg-white text-blue-700 rounded-lg font-semibold text-sm hover:bg-blue-50 transition-colors">
+                            Рабочий кабинет
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                 stroke-width="2" class="w-4 h-4" aria-hidden="true">
+                                <path d="M5 12h14m-6-6 6 6-6 6"/>
+                            </svg>
+                        </a>
+
+                        <a href="/components"
+                           class="inline-flex items-center px-5 py-3 bg-blue-600/40 border border-blue-300/30 text-white rounded-lg font-semibold text-sm hover:bg-blue-600/70 transition-colors">
+                            Каталог комплектующих
+                        </a>
+                    </div>
+                </div>
+
+                <div aria-hidden="true"
+                     class="absolute -right-12 -bottom-28 w-80 h-80 rounded-full border border-white/10">
+                </div>
+
+                <div aria-hidden="true"
+                     class="absolute right-16 -bottom-36 w-80 h-80 rounded-full border border-white/10">
+                </div>
+            </section>
+
+
+            <!-- Статистика -->
+            <section aria-labelledby="statistics-title">
+
+                <div class="mb-5">
+                    <h2 id="statistics-title"
+                        class="text-lg font-bold text-slate-800 dark:text-slate-100">
+                        Общая статистика
+                    </h2>
+
+                    <p class="text-sm text-slate-500 dark:text-slate-400 mt-1">
+                        Основные показатели информационной системы
+                    </p>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-5">
+
+                    <!-- Новые заявки -->
+                    <article class="bg-white dark:bg-slate-800 p-5 rounded-xl shadow-sm border border-slate-100 dark:border-slate-700">
+                        <div class="flex justify-between items-center gap-3">
+                            <p class="text-sm text-slate-500 dark:text-slate-400">
+                                Новые заявки
+                            </p>
+
+                            <div class="w-10 h-10 rounded-lg bg-blue-50 dark:bg-blue-900/30 text-blue-600 dark:text-blue-400 flex items-center justify-center">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                     stroke-width="1.8" class="w-5 h-5" aria-hidden="true">
+                                    <path d="M8 4h8l4 4v12H4V4h4Z"/>
+                                    <path d="M8 4v5h8V4M8 14h8m-8 3h5"/>
+                                </svg>
+                            </div>
+                        </div>
+
+                        <p id="stat-new-orders" aria-live="polite"
+                           class="text-3xl font-bold text-slate-800 dark:text-slate-100 mt-4">
+                            Загрузка...
+                        </p>
+
+                        <p class="text-xs text-slate-500 dark:text-slate-400 mt-2">
+                            Заявки со статусом «Новая»
+                        </p>
+                    </article>
+
+
+                    <!-- Производство -->
+                    <article class="bg-white dark:bg-slate-800 p-5 rounded-xl shadow-sm border border-slate-100 dark:border-slate-700">
+                        <div class="flex justify-between items-center gap-3">
+                            <p class="text-sm text-slate-500 dark:text-slate-400">
+                                В производстве
+                            </p>
+
+                            <div class="w-10 h-10 rounded-lg bg-indigo-50 dark:bg-indigo-900/30 text-indigo-600 dark:text-indigo-400 flex items-center justify-center">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                     stroke-width="1.8" class="w-5 h-5" aria-hidden="true">
+                                    <circle cx="12" cy="12" r="3"/>
+                                    <path d="m19.4 15 .1.1 1.4 1.1-1.4 2.4-1.7-.7a8 8 0 0 1-1.5.9l-.3 1.8h-2.8l-.3-1.8a8 8 0 0 1-1.5-.9l-1.7.7-1.4-2.4 1.4-1.1a7 7 0 0 1 0-1.8l-1.4-1.1 1.4-2.4 1.7.7a8 8 0 0 1 1.5-.9l.3-1.8h2.8l.3 1.8a8 8 0 0 1 1.5.9l1.7-.7 1.4 2.4-1.4 1.1a7 7 0 0 1 0 1.7Z"
+                                          transform="translate(-1 -2)"/>
+                                </svg>
+                            </div>
+                        </div>
+
+                        <p id="stat-production-orders" aria-live="polite"
+                           class="text-3xl font-bold text-slate-800 dark:text-slate-100 mt-4">
+                            Загрузка...
+                        </p>
+
+                        <p class="text-xs text-slate-500 dark:text-slate-400 mt-2">
+                            Производственные заказы
+                        </p>
+                    </article>
+
+
+                    <!-- Склад -->
+                    <article class="bg-white dark:bg-slate-800 p-5 rounded-xl shadow-sm border border-slate-100 dark:border-slate-700">
+                        <div class="flex justify-between items-center gap-3">
+                            <p class="text-sm text-slate-500 dark:text-slate-400">
+                                Позиций на складе
+                            </p>
+
+                            <div class="w-10 h-10 rounded-lg bg-emerald-50 dark:bg-emerald-900/30 text-emerald-600 dark:text-emerald-400 flex items-center justify-center">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                     stroke-width="1.8" class="w-5 h-5" aria-hidden="true">
+                                    <path d="m3 7 9-4 9 4-9 4-9-4Z"/>
+                                    <path d="M3 7v10l9 4 9-4V7M12 11v10"/>
+                                </svg>
+                            </div>
+                        </div>
+
+                        <p id="stat-stock-units" aria-live="polite"
+                           class="text-3xl font-bold text-slate-800 dark:text-slate-100 mt-4">
+                            Загрузка...
+                        </p>
+
+                        <p class="text-xs text-slate-500 dark:text-slate-400 mt-2">
+                            Общее количество единиц
+                        </p>
+                    </article>
+
+
+                    <!-- Агенты -->
+                    <article class="bg-white dark:bg-slate-800 p-5 rounded-xl shadow-sm border border-slate-100 dark:border-slate-700">
+                        <div class="flex justify-between items-center gap-3">
+                            <p class="text-sm text-slate-500 dark:text-slate-400">
+                                Агентов
+                            </p>
+
+                            <div class="w-10 h-10 rounded-lg bg-amber-50 dark:bg-amber-900/30 text-amber-600 dark:text-amber-400 flex items-center justify-center">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                     stroke-width="1.8" class="w-5 h-5" aria-hidden="true">
+                                    <circle cx="12" cy="8" r="3.5"/>
+                                    <path d="M5 20c0-3.5 3.1-6 7-6s7 2.5 7 6"/>
+                                </svg>
+                            </div>
+                        </div>
+
+                        <p id="stat-agents" aria-live="polite"
+                           class="text-3xl font-bold text-slate-800 dark:text-slate-100 mt-4">
+                            Загрузка...
+                        </p>
+
+                        <p class="text-xs text-slate-500 dark:text-slate-400 mt-2">
+                            Зарегистрированные агенты
+                        </p>
+                    </article>
+
+                </div>
+            </section>
+
+
+            <!-- Основные разделы -->
+            <section aria-labelledby="sections-title">
+
+                <div class="mb-5">
+                    <h2 id="sections-title"
+                        class="text-lg font-bold text-slate-800 dark:text-slate-100">
+                        Основные разделы
+                    </h2>
+
+                    <p class="text-sm text-slate-500 dark:text-slate-400 mt-1">
+                        Быстрый доступ к функциям системы
+                    </p>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-5 items-stretch">
+
+                    <!-- Комплектующие -->
+                    <a href="/components"
+                       class="h-full min-h-52 flex flex-col bg-white dark:bg-slate-800 p-6 rounded-xl shadow-sm border border-slate-100 dark:border-slate-700 hover:shadow-md hover:border-blue-300 dark:hover:border-blue-700 transition-all group">
+
+                        <div class="w-11 h-11 rounded-lg bg-blue-50 dark:bg-blue-900/30 text-blue-600 dark:text-blue-400 flex items-center justify-center mb-4">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                 stroke-width="1.8" class="w-6 h-6" aria-hidden="true">
+                                <rect x="4" y="4" width="16" height="16" rx="2"/>
+                                <rect x="8" y="8" width="8" height="8" rx="1"/>
+                                <path d="M9 1v3m6-3v3M9 20v3m6-3v3M1 9h3m-3 6h3m16-6h3m-3 6h3"/>
+                            </svg>
+                        </div>
+
+                        <h3 class="font-bold text-slate-800 dark:text-slate-100 group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors">
+                            Комплектующие
+                        </h3>
+
+                        <p class="flex-1 text-sm text-slate-500 dark:text-slate-400 mt-2 leading-relaxed">
+                            Каталог компьютерных компонентов, их характеристик, стоимости и количества.
+                        </p>
+
+                        <div class="flex items-center justify-between mt-5 pt-4 border-t border-slate-100 dark:border-slate-700">
+                            <span class="text-sm font-semibold text-blue-600 dark:text-blue-400">
+                                Открыть раздел
+                            </span>
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                 stroke-width="2" class="w-4 h-4 text-blue-600 dark:text-blue-400" aria-hidden="true">
+                                <path d="M5 12h14m-6-6 6 6-6 6"/>
+                            </svg>
+                        </div>
+                    </a>
+
+
+                    <!-- Заявки -->
+                    <a href="/orders"
+                       class="h-full min-h-52 flex flex-col bg-white dark:bg-slate-800 p-6 rounded-xl shadow-sm border border-slate-100 dark:border-slate-700 hover:shadow-md hover:border-blue-300 dark:hover:border-blue-700 transition-all group">
+
+                        <div class="w-11 h-11 rounded-lg bg-indigo-50 dark:bg-indigo-900/30 text-indigo-600 dark:text-indigo-400 flex items-center justify-center mb-4">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                 stroke-width="1.8" class="w-6 h-6" aria-hidden="true">
+                                <path d="M7 3h10l4 4v14H3V3h4Z"/>
+                                <path d="M7 3v5h10V3M7 13h10m-10 4h7"/>
+                            </svg>
+                        </div>
+
+                        <h3 class="font-bold text-slate-800 dark:text-slate-100 group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors">
+                            Заявки
+                        </h3>
+
+                        <p class="flex-1 text-sm text-slate-500 dark:text-slate-400 mt-2 leading-relaxed">
+                            Просмотр заказов, информации об агентах и контроль текущих статусов заявок.
+                        </p>
+
+                        <div class="flex items-center justify-between mt-5 pt-4 border-t border-slate-100 dark:border-slate-700">
+                            <span class="text-sm font-semibold text-blue-600 dark:text-blue-400">
+                                Открыть раздел
+                            </span>
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                 stroke-width="2" class="w-4 h-4 text-blue-600 dark:text-blue-400" aria-hidden="true">
+                                <path d="M5 12h14m-6-6 6 6-6 6"/>
+                            </svg>
+                        </div>
+                    </a>
+
+
+                    <!-- Производство -->
+                    <a href="/production"
+                       class="h-full min-h-52 flex flex-col bg-white dark:bg-slate-800 p-6 rounded-xl shadow-sm border border-slate-100 dark:border-slate-700 hover:shadow-md hover:border-blue-300 dark:hover:border-blue-700 transition-all group">
+
+                        <div class="w-11 h-11 rounded-lg bg-violet-50 dark:bg-violet-900/30 text-violet-600 dark:text-violet-400 flex items-center justify-center mb-4">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                 stroke-width="1.8" class="w-6 h-6" aria-hidden="true">
+                                <circle cx="12" cy="12" r="3"/>
+                                <path d="M19.4 15a1.7 1.7 0 0 0 .3 1.9l.1.1-1.7 2.9-.2-.1a1.7 1.7 0 0 0-1.8.2l-.2.1h-3.4l-.1-.2a1.7 1.7 0 0 0-1.6-1l-.2.1-2.9-1.7.1-.2a1.7 1.7 0 0 0-.2-1.8l-.1-.2v-3.4l.2-.1a1.7 1.7 0 0 0 1-1.6l-.1-.2 1.7-2.9.2.1a1.7 1.7 0 0 0 1.8-.2l.2-.1h3.4l.1.2a1.7 1.7 0 0 0 1.6 1l.2-.1 2.9 1.7-.1.2a1.7 1.7 0 0 0 .2 1.8l.1.2V15Z"/>
+                            </svg>
+                        </div>
+
+                        <h3 class="font-bold text-slate-800 dark:text-slate-100 group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors">
+                            Производство
+                        </h3>
+
+                        <p class="flex-1 text-sm text-slate-500 dark:text-slate-400 mt-2 leading-relaxed">
+                            Управление производственными заказами и контроль этапов сборки компьютеров.
+                        </p>
+
+                        <div class="flex items-center justify-between mt-5 pt-4 border-t border-slate-100 dark:border-slate-700">
+                            <span class="text-sm font-semibold text-blue-600 dark:text-blue-400">
+                                Открыть раздел
+                            </span>
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                 stroke-width="2" class="w-4 h-4 text-blue-600 dark:text-blue-400" aria-hidden="true">
+                                <path d="M5 12h14m-6-6 6 6-6 6"/>
+                            </svg>
+                        </div>
+                    </a>
+
+
+                    <!-- Склад -->
+                    <a href="/warehouse"
+                       class="h-full min-h-52 flex flex-col bg-white dark:bg-slate-800 p-6 rounded-xl shadow-sm border border-slate-100 dark:border-slate-700 hover:shadow-md hover:border-blue-300 dark:hover:border-blue-700 transition-all group">
+
+                        <div class="w-11 h-11 rounded-lg bg-emerald-50 dark:bg-emerald-900/30 text-emerald-600 dark:text-emerald-400 flex items-center justify-center mb-4">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                 stroke-width="1.8" class="w-6 h-6" aria-hidden="true">
+                                <path d="m3 7 9-4 9 4-9 4-9-4Z"/>
+                                <path d="M3 7v10l9 4 9-4V7M12 11v10"/>
+                            </svg>
+                        </div>
+
+                        <h3 class="font-bold text-slate-800 dark:text-slate-100 group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors">
+                            Склад
+                        </h3>
+
+                        <p class="flex-1 text-sm text-slate-500 dark:text-slate-400 mt-2 leading-relaxed">
+                            Учёт комплектующих, контроль количества и состояния складских запасов.
+                        </p>
+
+                        <div class="flex items-center justify-between mt-5 pt-4 border-t border-slate-100 dark:border-slate-700">
+                            <span class="text-sm font-semibold text-blue-600 dark:text-blue-400">
+                                Открыть раздел
+                            </span>
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                 stroke-width="2" class="w-4 h-4 text-blue-600 dark:text-blue-400" aria-hidden="true">
+                                <path d="M5 12h14m-6-6 6 6-6 6"/>
+                            </svg>
+                        </div>
+                    </a>
+
+
+                    <!-- Агенты -->
+                    <a href="/agents"
+                       class="h-full min-h-52 flex flex-col bg-white dark:bg-slate-800 p-6 rounded-xl shadow-sm border border-slate-100 dark:border-slate-700 hover:shadow-md hover:border-blue-300 dark:hover:border-blue-700 transition-all group">
+
+                        <div class="w-11 h-11 rounded-lg bg-amber-50 dark:bg-amber-900/30 text-amber-600 dark:text-amber-400 flex items-center justify-center mb-4">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                 stroke-width="1.8" class="w-6 h-6" aria-hidden="true">
+                                <circle cx="9" cy="8" r="3"/>
+                                <path d="M3 20c0-3.2 2.5-5.5 6-5.5s6 2.3 6 5.5m1-14a3 3 0 0 1 0 6m2 3c2 .7 3 2.3 3 4"/>
+                            </svg>
+                        </div>
+
+                        <h3 class="font-bold text-slate-800 dark:text-slate-100 group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors">
+                            Агенты
+                        </h3>
+
+                        <p class="flex-1 text-sm text-slate-500 dark:text-slate-400 mt-2 leading-relaxed">
+                            Информация о партнёрах, контактных данных и условиях сотрудничества.
+                        </p>
+
+                        <div class="flex items-center justify-between mt-5 pt-4 border-t border-slate-100 dark:border-slate-700">
+                            <span class="text-sm font-semibold text-blue-600 dark:text-blue-400">
+                                Открыть раздел
+                            </span>
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                 stroke-width="2" class="w-4 h-4 text-blue-600 dark:text-blue-400" aria-hidden="true">
+                                <path d="M5 12h14m-6-6 6 6-6 6"/>
+                            </svg>
+                        </div>
+                    </a>
+
+
+                    <!-- Рабочий кабинет -->
+                    <a href="/dashboard"
+                       class="h-full min-h-52 flex flex-col bg-white dark:bg-slate-800 p-6 rounded-xl shadow-sm border border-slate-100 dark:border-slate-700 hover:shadow-md hover:border-blue-300 dark:hover:border-blue-700 transition-all group">
+
+                        <div class="w-11 h-11 rounded-lg bg-slate-100 dark:bg-slate-700 text-slate-600 dark:text-slate-300 flex items-center justify-center mb-4">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                 stroke-width="1.8" class="w-6 h-6" aria-hidden="true">
+                                <rect x="3" y="3" width="8" height="8" rx="1.5"/>
+                                <rect x="13" y="3" width="8" height="5" rx="1.5"/>
+                                <rect x="13" y="10" width="8" height="11" rx="1.5"/>
+                                <rect x="3" y="13" width="8" height="8" rx="1.5"/>
+                            </svg>
+                        </div>
+
+                        <h3 class="font-bold text-slate-800 dark:text-slate-100 group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors">
+                            Рабочий кабинет
+                        </h3>
+
+                        <p class="flex-1 text-sm text-slate-500 dark:text-slate-400 mt-2 leading-relaxed">
+                            Общая сводка по заказам, производству и состоянию складских запасов.
+                        </p>
+
+                        <div class="flex items-center justify-between mt-5 pt-4 border-t border-slate-100 dark:border-slate-700">
+                            <span class="text-sm font-semibold text-blue-600 dark:text-blue-400">
+                                Открыть раздел
+                            </span>
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                 stroke-width="2" class="w-4 h-4 text-blue-600 dark:text-blue-400" aria-hidden="true">
+                                <path d="M5 12h14m-6-6 6 6-6 6"/>
+                            </svg>
+                        </div>
+                    </a>
+
+                </div>
+            </section>
+
+
+            <!-- Информация о системе -->
+            <section class="bg-white dark:bg-slate-800 rounded-xl shadow-sm border border-slate-100 dark:border-slate-700 p-6">
+
+                <div class="flex items-start gap-4">
+                    <div class="w-10 h-10 shrink-0 rounded-lg bg-blue-50 dark:bg-blue-900/30 text-blue-600 dark:text-blue-400 flex items-center justify-center">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                             stroke-width="1.8" class="w-5 h-5" aria-hidden="true">
+                            <circle cx="12" cy="12" r="9"/>
+                            <path d="M12 11v5m0-8h.01"/>
+                        </svg>
+                    </div>
+
+                    <div>
+                        <h2 class="font-bold text-slate-800 dark:text-slate-100">
+                            О системе
+                        </h2>
+
+                        <p class="text-sm text-slate-600 dark:text-slate-300 mt-2 leading-relaxed">
+                            PC Assembly — информационная система для автоматизации
+                            основных процессов организации, занимающейся сборкой
+                            и реализацией компьютеров. Система объединяет работу
+                            с комплектующими, заявками, производством, складом и агентами.
+                        </p>
+                    </div>
+                </div>
+            </section>
+
         </div>
+
+
+        <!-- Подвал -->
+        <footer class="px-5 md:px-8 py-5 border-t border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 flex flex-col sm:flex-row items-center justify-between gap-2">
+
+            <p class="text-xs text-slate-500 dark:text-slate-400">
+                © 2026 PC Assembly
+            </p>
+
+            <p class="text-xs text-slate-500 dark:text-slate-400">
+                Разработчик:
+                <span class="font-semibold text-slate-700 dark:text-slate-200">Slouwen</span>
+            </p>
+
+        </footer>
+
     </main>
+
+
+    <!-- Подключение Supabase и логики приложения -->
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.0/dist/umd/supabase.js"></script>
     <script src="/js/auth.js"></script>
     <script src="/js/database.js"></script>
+
 </body>
 </html>
